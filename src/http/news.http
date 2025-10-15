@@ -1,0 +1,45 @@
+// news.http
+// Autor: Karyn Movil Estacio
+// Fecha: 15/10/2025
+// Descripción: Archivo para probar las rutas del modelo News mediante peticiones HTTP.
+
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+### ================== RUTAS SIN AUTENTICACIÓN ==================
+
+### Obtener todas las noticias
+GET {{baseUrl}}/api/news
+
+### Obtener noticia por ID
+GET {{baseUrl}}/api/news/1
+
+### Crear una nueva noticia
+POST {{baseUrl}}/api/news
+Content-Type: application/json
+
+{
+  "abstract": "Nueva noticia sobre tecnología en La Guajira",
+  "content_news": "El desarrollo tecnológico está impulsando la educación digital en comunidades rurales.",
+  "author_id": 1
+}
+
+### Actualizar una noticia
+PATCH {{baseUrl}}/api/news/1
+Content-Type: application/json
+
+{
+  "abstract": "Actualización de noticia sobre educación digital",
+  "content_news": "La UNIGUAJIRA implementa nuevas estrategias de enseñanza con apoyo digital.",
+  "author_id": 1
+}
+
+### Eliminar una noticia físicamente
+DELETE {{baseUrl}}/api/news/1
+
+### Eliminar una noticia lógicamente
+DELETE {{baseUrl}}/api/news/1/logic
+
+### ================== RUTAS CON AUTENTICACIÓN ==================
+GET {{baseUrl}}/api/news
+Authorization: Bearer {{token}}

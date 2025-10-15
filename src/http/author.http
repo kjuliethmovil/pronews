@@ -1,0 +1,41 @@
+// author.http
+// Autor: Karyn Movil Estacio
+// Fecha: 15/10/2025
+// Descripción: Archivo para probar las rutas del modelo Author mediante peticiones HTTP.
+
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+### ================== RUTAS SIN AUTENTICACIÓN ==================
+
+### Obtener todos los autores
+GET {{baseUrl}}/api/authors
+
+### Obtener autor por ID
+GET {{baseUrl}}/api/authors/1
+
+### Crear un nuevo autor
+POST {{baseUrl}}/api/authors
+Content-Type: application/json
+
+{
+  "name": "Gabriel García Márquez"
+}
+
+### Actualizar un autor
+PATCH {{baseUrl}}/api/authors/1
+Content-Type: application/json
+
+{
+  "name": "Gabriel G. Márquez Actualizado"
+}
+
+### Eliminar un autor físicamente
+DELETE {{baseUrl}}/api/authors/1
+
+### Eliminar un autor lógicamente
+DELETE {{baseUrl}}/api/authors/1/logic
+
+### ================== RUTAS CON AUTENTICACIÓN ==================
+GET {{baseUrl}}/api/authors
+Authorization: Bearer {{token}}
